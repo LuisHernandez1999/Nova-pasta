@@ -182,3 +182,569 @@ FOREIGN KEY ("product_id")
   [1m[36mProduct Exists? (2.8ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'garrafa-termica' LIMIT 1 /*application='EcommerceRails'*/[0m
   [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Garrafa Termica', 'Garrafa de aco inox que mantem a temperatura por 24 horas.', 69.9, 100, 'https://placehold.co/400x300/dc2626/white?text=Garrafa', 'garrafa-termica', 5, '2026-03-16 13:47:08.677519', '2026-03-16 13:47:08.677519') RETURNING "id" /*application='EcommerceRails'*/[0m
   [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-03-16 10:48:46 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='EcommerceRails'*/[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.4ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:9
+  [1m[36mProduct Count (1.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:12
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:12
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:12
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:12
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:12
+  [1m[36mProduct Load (1.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) ORDER BY "products"."created_at" DESC LIMIT 8 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:19
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 5 LIMIT 1 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 137.7ms | GC: 0.0ms)
+  [1m[36mCACHE Category Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 5 LIMIT 1[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 6.1ms | GC: 0.0ms)
+  [1m[36mCACHE Category Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 5 LIMIT 1[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 5.4ms | GC: 0.0ms)
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 4 LIMIT 1 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 6.9ms | GC: 0.0ms)
+  [1m[36mCACHE Category Load (0.0ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 4 LIMIT 1[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 4.7ms | GC: 0.0ms)
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 3 LIMIT 1 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 6.0ms | GC: 0.0ms)
+  [1m[36mCACHE Category Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 3 LIMIT 1[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 7.9ms | GC: 0.0ms)
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 2 LIMIT 1 /*action='index',application='EcommerceRails',controller='home'*/[0m
+  ↳ app/views/products/_card.html.erb:9
+  Rendered products/_card.html.erb (Duration: 5.9ms | GC: 0.0ms)
+  Rendered home/index.html.erb within layouts/application (Duration: 368.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 677.4ms | GC: 0.0ms)
+Completed 200 OK in 2383ms (Views: 794.3ms | ActiveRecord: 12.6ms (15 queries, 4 cached) | GC: 0.0ms)
+
+
+Started GET "/products/14" for 127.0.0.1 at 2026-03-16 10:48:56 -0300
+Processing by ProductsController#show as HTML
+  Parameters: {"id"=>"14"}
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."id" = 14 LIMIT 1 /*action='show',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/controllers/products_controller.rb:50:in `set_product'
+Started GET "/products/11" for 127.0.0.1 at 2026-03-16 10:48:58 -0300
+  Rendering layout layouts/application.html.erb
+  Rendering products/show.html.erb within layouts/application
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 5 LIMIT 1 /*action='show',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/show.html.erb:11
+  Rendered products/show.html.erb within layouts/application (Duration: 533.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 537.7ms | GC: 0.0ms)
+Completed 200 OK in 2218ms (Views: 566.7ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by ProductsController#show as HTML
+  Parameters: {"id"=>"11"}
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."id" = 11 LIMIT 1 /*action='show',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/controllers/products_controller.rb:50:in `set_product'
+  Rendering layout layouts/application.html.erb
+  Rendering products/show.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 4 LIMIT 1 /*action='show',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/show.html.erb:11
+  Rendered products/show.html.erb within layouts/application (Duration: 9.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.6ms | GC: 0.0ms)
+Completed 200 OK in 809ms (Views: 13.3ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products" for 127.0.0.1 at 2026-03-16 10:49:00 -0300
+Processing by ProductsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.4ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" IN (1, 2, 3, 4, 5) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 301.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 305.2ms | GC: 0.0ms)
+Completed 200 OK in 1347ms (Views: 307.3ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/categories" for 127.0.0.1 at 2026-03-16 10:49:02 -0300
+Processing by CategoriesController#index as HTML
+Started GET "/login" for 127.0.0.1 at 2026-03-16 10:49:04 -0300
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering categories/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:9
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  Rendered categories/index.html.erb within layouts/application (Duration: 45.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 50.5ms | GC: 0.0ms)
+Completed 200 OK in 1814ms (Views: 59.5ms | ActiveRecord: 1.4ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 3.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.4ms | GC: 0.0ms)
+Completed 200 OK in 868ms (Views: 12.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/signup" for 127.0.0.1 at 2026-03-16 10:49:09 -0300
+Processing by RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering registrations/new.html.erb within layouts/application
+  Rendered registrations/new.html.erb within layouts/application (Duration: 115.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 118.4ms | GC: 0.0ms)
+Completed 200 OK in 879ms (Views: 127.6ms | ActiveRecord: 1.8ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for 127.0.0.1 at 2026-03-16 10:49:18 -0300
+Processing by SessionsController#new as HTML
+Started GET "/products" for 127.0.0.1 at 2026-03-16 10:49:18 -0300
+Processing by ProductsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 4.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.0ms | GC: 0.0ms)
+Completed 200 OK in 1386ms (Views: 12.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" IN (1, 2, 3, 4, 5) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 74.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 82.3ms | GC: 0.0ms)
+Completed 200 OK in 1649ms (Views: 83.6ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for 127.0.0.1 at 2026-03-16 10:49:21 -0300
+Processing by SessionsController#new as HTML
+Started GET "/signup" for 127.0.0.1 at 2026-03-16 10:49:22 -0300
+Processing by RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 4.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.5ms | GC: 0.0ms)
+Completed 200 OK in 1519ms (Views: 12.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  Rendering layout layouts/application.html.erb
+  Rendering registrations/new.html.erb within layouts/application
+  Rendered registrations/new.html.erb within layouts/application (Duration: 2.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.7ms | GC: 0.0ms)
+Completed 200 OK in 935ms (Views: 4.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for 127.0.0.1 at 2026-03-16 10:50:02 -0300
+Processing by SessionsController#new as HTML
+Started GET "/categories" for 127.0.0.1 at 2026-03-16 10:50:03 -0300
+Processing by CategoriesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 3.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.7ms | GC: 0.0ms)
+Completed 200 OK in 1813ms (Views: 18.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products" for 127.0.0.1 at 2026-03-16 10:50:05 -0300
+  Rendering layout layouts/application.html.erb
+  Rendering categories/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.4ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:9
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (1.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  Rendered categories/index.html.erb within layouts/application (Duration: 26.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 29.7ms | GC: 0.0ms)
+Completed 200 OK in 1962ms (Views: 28.5ms | ActiveRecord: 1.9ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by ProductsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.4ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" IN (1, 2, 3, 4, 5) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 36.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 39.4ms | GC: 0.0ms)
+Completed 200 OK in 821ms (Views: 39.5ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products" for 127.0.0.1 at 2026-03-16 11:00:23 -0300
+Processing by ProductsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (16.5ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.4ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" IN (1, 2, 3, 4, 5) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 3.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 82.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 111.7ms | GC: 0.0ms)
+Completed 200 OK in 847ms (Views: 108.9ms | ActiveRecord: 17.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/categories" for 127.0.0.1 at 2026-03-16 11:00:30 -0300
+Processing by CategoriesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering categories/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:9
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  Rendered categories/index.html.erb within layouts/application (Duration: 63.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 68.2ms | GC: 0.0ms)
+Completed 200 OK in 1310ms (Views: 81.9ms | ActiveRecord: 1.3ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for 127.0.0.1 at 2026-03-16 11:00:32 -0300
+Processing by SessionsController#new as HTML
+Started GET "/categories" for 127.0.0.1 at 2026-03-16 11:00:33 -0300
+Processing by CategoriesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 5.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | GC: 0.0ms)
+Completed 200 OK in 1594ms (Views: 36.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  Rendering layout layouts/application.html.erb
+  Rendering categories/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:9
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  Rendered categories/index.html.erb within layouts/application (Duration: 23.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 24.9ms | GC: 0.0ms)
+Completed 200 OK in 934ms (Views: 24.9ms | ActiveRecord: 1.2ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products" for 127.0.0.1 at 2026-03-16 11:00:36 -0300
+Processing by ProductsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" IN (1, 2, 3, 4, 5) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 26.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 27.2ms | GC: 0.0ms)
+Completed 200 OK in 778ms (Views: 27.0ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/categories" for 127.0.0.1 at 2026-03-16 11:00:40 -0300
+Processing by CategoriesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering categories/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:9
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  [1m[36mProduct Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "products" WHERE "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/index.html.erb:13
+  Rendered categories/index.html.erb within layouts/application (Duration: 43.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 46.1ms | GC: 0.0ms)
+Completed 200 OK in 593ms (Views: 46.0ms | ActiveRecord: 1.4ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/categories/2" for 127.0.0.1 at 2026-03-16 11:00:43 -0300
+Processing by CategoriesController#show as HTML
+  Parameters: {"id"=>"2"}
+Started GET "/categories/1" for 127.0.0.1 at 2026-03-16 11:00:43 -0300
+Processing by CategoriesController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 2 LIMIT 1 /*action='show',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/controllers/categories_controller.rb:45:in `set_category'
+  Rendering layout layouts/application.html.erb
+  Rendering categories/show.html.erb within layouts/application
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."category_id" = 2 AND (stock > 0) /*action='show',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/show.html.erb:17
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered categories/show.html.erb within layouts/application (Duration: 32.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 40.2ms | GC: 0.0ms)
+Completed 200 OK in 2041ms (Views: 43.6ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products?category_id=1" for 127.0.0.1 at 2026-03-16 11:00:45 -0300
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 1 LIMIT 1 /*action='show',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/controllers/categories_controller.rb:45:in `set_category'
+  Rendering layout layouts/application.html.erb
+  Rendering categories/show.html.erb within layouts/application
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."category_id" = 1 AND (stock > 0) /*action='show',application='EcommerceRails',controller='categories'*/[0m
+  ↳ app/views/categories/show.html.erb:17
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered categories/show.html.erb within layouts/application (Duration: 22.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 28.4ms | GC: 0.0ms)
+Completed 200 OK in 2245ms (Views: 30.0ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by ProductsController#index as HTML
+  Parameters: {"category_id"=>"1"}
+Started GET "/products?category_id=2" for 127.0.0.1 at 2026-03-16 11:00:47 -0300
+Processing by ProductsController#index as HTML
+  Parameters: {"category_id"=>"2"}
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) AND "products"."category_id" = 1 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 1 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 56.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 62.7ms | GC: 0.0ms)
+Completed 200 OK in 1547ms (Views: 70.9ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) AND "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 2 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 21.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 23.9ms | GC: 0.0ms)
+Completed 200 OK in 1027ms (Views: 24.1ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products?category_id=2" for 127.0.0.1 at 2026-03-16 11:00:49 -0300
+Processing by ProductsController#index as HTML
+  Parameters: {"category_id"=>"2"}
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) AND "products"."category_id" = 2 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 2 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 19.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 21.4ms | GC: 0.0ms)
+Completed 200 OK in 639ms (Views: 21.7ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products?category_id=3" for 127.0.0.1 at 2026-03-16 11:00:52 -0300
+Processing by ProductsController#index as HTML
+  Parameters: {"category_id"=>"3"}
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) AND "products"."category_id" = 3 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 3 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 1.2ms | GC: 0.2ms)
+  Rendered products/_card.html.erb (Duration: 1.3ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 17.9ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.3ms | GC: 0.2ms)
+Completed 200 OK in 724ms (Views: 20.5ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/products?category_id=4" for 127.0.0.1 at 2026-03-16 11:00:53 -0300
+Processing by ProductsController#index as HTML
+  Parameters: {"category_id"=>"4"}
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) AND "products"."category_id" = 4 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.2ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 4 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 22.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 24.9ms | GC: 0.0ms)
+Completed 200 OK in 618ms (Views: 25.9ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products?category_id=5" for 127.0.0.1 at 2026-03-16 11:00:55 -0300
+Processing by ProductsController#index as HTML
+  Parameters: {"category_id"=>"5"}
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) AND "products"."category_id" = 5 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" = 5 /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 12.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.2ms | GC: 0.0ms)
+Completed 200 OK in 627ms (Views: 15.6ms | ActiveRecord: 0.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/products" for 127.0.0.1 at 2026-03-16 11:00:57 -0300
+Processing by ProductsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering products/index.html.erb within layouts/application
+  [1m[36mCategory Load (0.3ms)[0m  [1m[34mSELECT "categories".* FROM "categories" /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:10
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE (stock > 0) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  [1m[36mCategory Load (0.5ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."id" IN (1, 2, 3, 4, 5) /*action='index',application='EcommerceRails',controller='products'*/[0m
+  ↳ app/views/products/index.html.erb:18
+  Rendered products/_card.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 1.8ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 2.0ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered products/_card.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered products/index.html.erb within layouts/application (Duration: 41.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 42.9ms | GC: 0.0ms)
+Completed 200 OK in 868ms (Views: 43.0ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
