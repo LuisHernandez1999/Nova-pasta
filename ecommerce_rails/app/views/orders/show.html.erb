@@ -1,0 +1,55 @@
+<div class="page-header">
+  <h1>Pedido #<%= @order.id %></h1>
+  <a href="<%= orders_path %>" class="btn btn-sm">Voltar aos Pedidos</a>
+</div>
+
+<div class="order-info">
+  <div class="order-info-item">
+    <label>Status</label>
+    <span class="badge badge-<%= @order.status %>"><%= @order.status.humanize %></span>
+  </div>
+  <div class="order-info-item">
+    <label>Data do Pedido</label>
+    <span><%= @order.created_at.strftime("%d/%m/%Y as %H:%M") %></span>
+  </div>
+  <div class="order-info-item">
+    <label>Total</label>
+    <span style="font-size: 1.25rem; color: var(--primary-dark);">R$ <%= number_with_precision(@order.total, precision: 2) %></span>
+  </div>
+  <div class="order-info-item">
+    <label>Endereco de Entrega</label>
+    <span><%= @order.address %></span>
+  </div>
+</div>
+
+<div class="section-title" style="margin-top: 32px;">
+  <h2>Itens do Pedido</h2>
+  <div class="line"></div>
+</div>
+
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Preco Unit.</th>
+        <th>Qtd</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @order_items.each do |item| %>
+        <tr>
+          <td><strong><%= link_to item.product.name, product_path(item.product) %></strong></td>
+          <td>R$ <%= number_with_precision(item.unit_price, precision: 2) %></td>
+          <td><%= item.quantity %></td>
+          <td><strong>R$ <%= number_with_precision(item.subtotal, precision: 2) %></strong></td>
+        </tr>
+      <% end %>
+      <tr class="total-row">
+        <td colspan="3"><strong>Total</strong></td>
+        <td><strong>R$ <%= number_with_precision(@order.total, precision: 2) %></strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

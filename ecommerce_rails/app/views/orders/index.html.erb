@@ -1,0 +1,36 @@
+<div class="page-header">
+  <h1>Meus Pedidos</h1>
+</div>
+
+<% if @orders.any? %>
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Data</th>
+          <th>Status</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><strong>#<%= order.id %></strong></td>
+            <td><%= order.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+            <td><span class="badge badge-<%= order.status %>"><%= order.status.humanize %></span></td>
+            <td><strong>R$ <%= number_with_precision(order.total, precision: 2) %></strong></td>
+            <td><a href="<%= order_path(order) %>" class="btn btn-sm">Ver Detalhes</a></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <span class="empty-state-icon">&#128230;</span>
+    <p>Voce ainda nao fez nenhum pedido.</p>
+    <a href="<%= products_path %>" class="btn btn-primary">Explorar Produtos</a>
+  </div>
+<% end %>

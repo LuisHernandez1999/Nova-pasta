@@ -1,0 +1,49 @@
+<div class="product-show">
+  <div class="product-show-image">
+    <% if @product.image_url.present? %>
+      <img src="<%= @product.image_url %>" alt="<%= @product.name %>">
+    <% else %>
+      <div class="product-image-placeholder large">Sem imagem</div>
+    <% end %>
+  </div>
+
+  <div class="product-show-details">
+    <span class="badge"><%= link_to @product.category.name, category_path(@product.category) %></span>
+    <h1 style="margin-top: 12px;"><%= @product.name %></h1>
+    <p class="product-price-large">R$ <%= number_with_precision(@product.price, precision: 2) %></p>
+
+    <p class="product-description"><%= @product.description %></p>
+
+    <div class="stock-info">
+      <% if @product.available? %>
+        <span class="badge badge-success"><%= @product.stock %> em estoque</span>
+      <% else %>
+        <span class="badge badge-danger">Esgotado</span>
+      <% end %>
+    </div>
+
+    <% if @product.available? && logged_in? %>
+      <%= form_tag add_to_cart_path, method: :post do %>
+        <%= hidden_field_tag :product_id, @product.id %>
+        <div class="add-to-cart-form">
+          <label style="font-weight: 600; color: var(--gray-600);">Qtd:</label>
+          <%= number_field_tag :quantity, 1, min: 1, max: @product.stock, class: "quantity-input" %>
+          <button type="submit" class="btn btn-primary btn-lg">Adicionar ao Carrinho</button>
+        </div>
+      <% end %>
+    <% elsif !logged_in? %>
+      <div class="add-to-cart-form">
+        <a href="<%= login_path %>" class="btn btn-primary btn-lg">Entre para Comprar</a>
+        <a href="<%= signup_path %>" class="btn btn-outline">Criar Conta</a>
+      </div>
+    <% end %>
+
+    <% if current_user&.admin? %>
+      <div class="admin-actions">
+        <a href="<%= edit_product_path(@product) %>" class="btn btn-sm">Editar</a>
+        <%= button_to "Excluir", product_path(@product), method: :delete,
+            data: { turbo_confirm: "Tem certeza que deseja excluir este produto?" }, class: "btn btn-sm btn-danger" %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,184 @@
+  [1m[35m (2.0ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='EcommerceRails'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-16 13:46:56.383800', '2026-03-16 13:46:56.383803') RETURNING "key" /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='EcommerceRails'*/[0m
+Migrating to CreateCategories (20260316133755)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (2.0ms)[0m  [1m[35mCREATE TABLE "categories" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "description" text, "slug" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133755') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Migrating to CreateProducts (20260316133800)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (2.5ms)[0m  [1m[35mCREATE TABLE "products" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "description" text, "price" decimal, "stock" integer, "image_url" varchar, "slug" varchar, "category_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_fb915499a4"
+FOREIGN KEY ("category_id")
+  REFERENCES "categories" ("id")
+) /*application='EcommerceRails'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_products_on_category_id" ON "products" ("category_id") /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133800') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Migrating to CreateUsers (20260316133805)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "password_digest" varchar, "role" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133805') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Migrating to CreateCarts (20260316133813)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE TABLE "carts" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ea59a35211"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='EcommerceRails'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_carts_on_user_id" ON "carts" ("user_id") /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133813') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Migrating to CreateCartItems (20260316133818)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (1.9ms)[0m  [1m[35mCREATE TABLE "cart_items" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "cart_id" integer NOT NULL, "product_id" integer NOT NULL, "quantity" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_6cdb1f0139"
+FOREIGN KEY ("cart_id")
+  REFERENCES "carts" ("id")
+, CONSTRAINT "fk_rails_681a180e84"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+) /*application='EcommerceRails'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_cart_items_on_cart_id" ON "cart_items" ("cart_id") /*application='EcommerceRails'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_cart_items_on_product_id" ON "cart_items" ("product_id") /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133818') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Migrating to CreateOrders (20260316133827)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE TABLE "orders" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "total" decimal, "status" integer, "address" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f868b47f6a"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='EcommerceRails'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_orders_on_user_id" ON "orders" ("user_id") /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133827') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+Migrating to CreateOrderItems (20260316133832)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[35m (1.9ms)[0m  [1m[35mCREATE TABLE "order_items" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "order_id" integer NOT NULL, "product_id" integer NOT NULL, "quantity" integer, "unit_price" decimal, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_e3cb28f071"
+FOREIGN KEY ("order_id")
+  REFERENCES "orders" ("id")
+, CONSTRAINT "fk_rails_f1a29ddd47"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+) /*application='EcommerceRails'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_order_items_on_order_id" ON "order_items" ("order_id") /*application='EcommerceRails'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE INDEX "index_order_items_on_product_id" ON "order_items" ("product_id") /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260316133832') RETURNING "version" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='EcommerceRails'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='EcommerceRails'*/[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@loja.com' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'admin@loja.com' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mUser Create (0.2ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "password_digest", "role", "created_at", "updated_at") VALUES ('Administrador', 'admin@loja.com', '$2a$12$du/cNTkZw/69tP379MCYQOjgORgTcBXuGTSDsTo5054S1bk6tVgPW', 1, '2026-03-16 13:47:08.053093', '2026-03-16 13:47:08.053093') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mCart Create (0.2ms)[0m  [1m[32mINSERT INTO "carts" ("user_id", "created_at", "updated_at") VALUES (1, '2026-03-16 13:47:08.176932', '2026-03-16 13:47:08.176932') RETURNING "id" /*application='EcommerceRails'*/[0m
+  ↳ app/models/user.rb:18:in `create_cart'
+  [1m[36mTRANSACTION (13.5ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'cliente@loja.com' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mUser Exists? (3.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'cliente@loja.com' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "password_digest", "role", "created_at", "updated_at") VALUES ('Cliente Teste', 'cliente@loja.com', '$2a$12$pcGCNKBl1vJKQkJtDotbkO0N0wu/ilyRjmHGBjVKyBr1NDEHMANg2', 0, '2026-03-16 13:47:08.415910', '2026-03-16 13:47:08.415910') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mCart Create (0.1ms)[0m  [1m[32mINSERT INTO "carts" ("user_id", "created_at", "updated_at") VALUES (2, '2026-03-16 13:47:08.418894', '2026-03-16 13:47:08.418894') RETURNING "id" /*application='EcommerceRails'*/[0m
+  ↳ app/models/user.rb:18:in `create_cart'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."name" = 'Eletronicos' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Eletronicos' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."slug" = 'eletronicos' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "description", "slug", "created_at", "updated_at") VALUES ('Eletronicos', 'Smartphones, notebooks, tablets e acessorios', 'eletronicos', '2026-03-16 13:47:08.438312', '2026-03-16 13:47:08.438312') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."name" = 'Roupas' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (2.5ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Roupas' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."slug" = 'roupas' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "description", "slug", "created_at", "updated_at") VALUES ('Roupas', 'Camisetas, calcas, vestidos e mais', 'roupas', '2026-03-16 13:47:08.453450', '2026-03-16 13:47:08.453450') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."name" = 'Livros' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (2.3ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Livros' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."slug" = 'livros' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "description", "slug", "created_at", "updated_at") VALUES ('Livros', 'Ficcao, tecnico, autoajuda e outros generos', 'livros', '2026-03-16 13:47:08.466581', '2026-03-16 13:47:08.466581') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."name" = 'Casa e Decoracao' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Casa e Decoracao' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."slug" = 'casa-e-decoracao' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "description", "slug", "created_at", "updated_at") VALUES ('Casa e Decoracao', 'Moveis, utensilios e decoracao', 'casa-e-decoracao', '2026-03-16 13:47:08.485900', '2026-03-16 13:47:08.485900') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Load (0.1ms)[0m  [1m[34mSELECT "categories".* FROM "categories" WHERE "categories"."name" = 'Esportes' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (2.3ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."name" = 'Esportes' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "categories" WHERE "categories"."slug" = 'esportes' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mCategory Create (0.1ms)[0m  [1m[32mINSERT INTO "categories" ("name", "description", "slug", "created_at", "updated_at") VALUES ('Esportes', 'Equipamentos e roupas esportivas', 'esportes', '2026-03-16 13:47:08.500996', '2026-03-16 13:47:08.500996') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Smartphone X Pro' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'smartphone-x-pro' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Smartphone X Pro', 'Smartphone com tela de 6.5 polegadas, 128GB de armazenamento e camera de 48MP.', 2499.9, 50, 'https://placehold.co/400x300/2563eb/white?text=Smartphone', 'smartphone-x-pro', 1, '2026-03-16 13:47:08.522669', '2026-03-16 13:47:08.522669') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Notebook Ultra' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'notebook-ultra' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Notebook Ultra', 'Notebook leve com processador i7, 16GB RAM e SSD 512GB.', 4999.9, 20, 'https://placehold.co/400x300/2563eb/white?text=Notebook', 'notebook-ultra', 1, '2026-03-16 13:47:08.533140', '2026-03-16 13:47:08.533140') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Fone Bluetooth' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.6ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'fone-bluetooth' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Fone Bluetooth', 'Fone de ouvido sem fio com cancelamento de ruido.', 299.9, 100, 'https://placehold.co/400x300/2563eb/white?text=Fone', 'fone-bluetooth', 1, '2026-03-16 13:47:08.543834', '2026-03-16 13:47:08.543834') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Tablet 10 polegadas' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (8.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'tablet-10-polegadas' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Tablet 10 polegadas', 'Tablet com tela de alta resolucao, ideal para entretenimento.', 1899.9, 30, 'https://placehold.co/400x300/2563eb/white?text=Tablet', 'tablet-10-polegadas', 1, '2026-03-16 13:47:08.561151', '2026-03-16 13:47:08.561151') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Camiseta Basica' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'camiseta-basica' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Camiseta Basica', 'Camiseta de algodao 100%, disponivel em varias cores.', 49.9, 200, 'https://placehold.co/400x300/16a34a/white?text=Camiseta', 'camiseta-basica', 2, '2026-03-16 13:47:08.572153', '2026-03-16 13:47:08.572153') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Calca Jeans' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'calca-jeans' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Calca Jeans', 'Calca jeans slim fit de alta qualidade.', 149.9, 80, 'https://placehold.co/400x300/16a34a/white?text=Calca+Jeans', 'calca-jeans', 2, '2026-03-16 13:47:08.582951', '2026-03-16 13:47:08.582951') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Jaqueta Corta-Vento' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'jaqueta-corta-vento' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Jaqueta Corta-Vento', 'Jaqueta leve e impermeavel para dias chuvosos.', 199.9, 60, 'https://placehold.co/400x300/16a34a/white?text=Jaqueta', 'jaqueta-corta-vento', 2, '2026-03-16 13:47:08.594134', '2026-03-16 13:47:08.594134') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Clean Code' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'clean-code' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Clean Code', 'Livro sobre boas praticas de programacao por Robert C. Martin.', 79.9, 150, 'https://placehold.co/400x300/7c3aed/white?text=Clean+Code', 'clean-code', 3, '2026-03-16 13:47:08.604170', '2026-03-16 13:47:08.604170') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'O Programador Pragmatico' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'o-programador-pragmatico' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('O Programador Pragmatico', 'Classico da literatura de engenharia de software.', 89.9, 120, 'https://placehold.co/400x300/7c3aed/white?text=Pragmatico', 'o-programador-pragmatico', 3, '2026-03-16 13:47:08.614304', '2026-03-16 13:47:08.614304') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Luminaria de Mesa' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'luminaria-de-mesa' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Luminaria de Mesa', 'Luminaria LED ajustavel com carregador USB integrado.', 129.9, 70, 'https://placehold.co/400x300/f59e0b/white?text=Luminaria', 'luminaria-de-mesa', 4, '2026-03-16 13:47:08.624253', '2026-03-16 13:47:08.624253') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Almofada Decorativa' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'almofada-decorativa' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Almofada Decorativa', 'Almofada macia com estampa moderna.', 39.9, 150, 'https://placehold.co/400x300/f59e0b/white?text=Almofada', 'almofada-decorativa', 4, '2026-03-16 13:47:08.641816', '2026-03-16 13:47:08.641816') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Bola de Futebol' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'bola-de-futebol' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Bola de Futebol', 'Bola oficial para treinos e partidas.', 89.9, 90, 'https://placehold.co/400x300/dc2626/white?text=Bola', 'bola-de-futebol', 5, '2026-03-16 13:47:08.652218', '2026-03-16 13:47:08.652218') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Tenis de Corrida' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'tenis-de-corrida' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Tenis de Corrida', 'Tenis leve com amortecimento para corridas de longa distancia.', 349.9, 40, 'https://placehold.co/400x300/dc2626/white?text=Tenis', 'tenis-de-corrida', 5, '2026-03-16 13:47:08.665280', '2026-03-16 13:47:08.665280') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."name" = 'Garrafa Termica' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Exists? (2.8ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = 'garrafa-termica' LIMIT 1 /*application='EcommerceRails'*/[0m
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("name", "description", "price", "stock", "image_url", "slug", "category_id", "created_at", "updated_at") VALUES ('Garrafa Termica', 'Garrafa de aco inox que mantem a temperatura por 24 horas.', 69.9, 100, 'https://placehold.co/400x300/dc2626/white?text=Garrafa', 'garrafa-termica', 5, '2026-03-16 13:47:08.677519', '2026-03-16 13:47:08.677519') RETURNING "id" /*application='EcommerceRails'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='EcommerceRails'*/[0m

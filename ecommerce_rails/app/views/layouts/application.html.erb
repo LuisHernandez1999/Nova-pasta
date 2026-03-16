@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "ShopRails" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="<%= root_path %>" class="logo">ShopRails</a>
+        <div class="nav-links">
+          <a href="<%= products_path %>">Produtos</a>
+          <a href="<%= categories_path %>">Categorias</a>
+          <% if current_user %>
+            <a href="<%= cart_path %>" class="nav-cart-badge">
+              Carrinho
+              <span class="cart-count"><%= current_user.cart&.items_count || 0 %></span>
+            </a>
+            <a href="<%= orders_path %>">Pedidos</a>
+            <span class="nav-user"><%= current_user.name %></span>
+            <%= button_to "Sair", logout_path, method: :delete, class: "btn btn-sm" %>
+          <% else %>
+            <a href="<%= login_path %>" class="btn btn-sm btn-outline">Entrar</a>
+            <a href="<%= signup_path %>" class="btn btn-sm btn-primary">Cadastrar</a>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <% if flash[:notice] %>
+        <div class="alert alert-success"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:alert] %>
+        <div class="alert alert-danger"><%= flash[:alert] %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <span>ShopRails</span> &middot; <span>&copy; <%= Date.today.year %> Todos os direitos reservados</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

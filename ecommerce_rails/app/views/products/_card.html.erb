@@ -1,0 +1,30 @@
+<div class="product-card">
+  <div class="product-image-wrapper">
+    <% if product.image_url.present? %>
+      <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-image">
+    <% else %>
+      <div class="product-image-placeholder">Sem imagem</div>
+    <% end %>
+  </div>
+  <div class="product-info">
+    <p class="product-category"><%= product.category.name %></p>
+    <h3><%= link_to product.name, product_path(product) %></h3>
+    <p class="product-price">R$ <%= number_with_precision(product.price, precision: 2) %></p>
+  </div>
+  <div class="product-card-footer">
+    <% if product.available? %>
+      <span class="badge badge-success">Em estoque</span>
+    <% else %>
+      <span class="badge badge-danger">Esgotado</span>
+    <% end %>
+    <% if logged_in? && product.available? %>
+      <%= form_tag add_to_cart_path, method: :post do %>
+        <%= hidden_field_tag :product_id, product.id %>
+        <%= hidden_field_tag :quantity, 1 %>
+        <button type="submit" class="btn btn-sm btn-accent">+ Carrinho</button>
+      <% end %>
+    <% else %>
+      <a href="<%= product_path(product) %>" class="btn btn-sm">Ver</a>
+    <% end %>
+  </div>
+</div>

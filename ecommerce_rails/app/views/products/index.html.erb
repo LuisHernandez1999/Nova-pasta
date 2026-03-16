@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h1>Produtos</h1>
+  <% if current_user&.admin? %>
+    <a href="<%= new_product_path %>" class="btn btn-primary">+ Novo Produto</a>
+  <% end %>
+</div>
+
+<div class="filters">
+  <a href="<%= products_path %>" class="btn btn-sm <%= 'btn-primary' unless params[:category_id] %>">Todos</a>
+  <% @categories.each do |cat| %>
+    <a href="<%= products_path(category_id: cat.id) %>" class="btn btn-sm <%= 'btn-primary' if params[:category_id] == cat.id.to_s %>">
+      <%= cat.name %>
+    </a>
+  <% end %>
+</div>
+
+<div class="products-grid">
+  <% @products.each do |product| %>
+    <%= render "products/card", product: product %>
+  <% end %>
+</div>
+
+<% if @products.empty? %>
+  <div class="empty-state">
+    <span class="empty-state-icon">&#128722;</span>
+    <p>Nenhum produto encontrado nesta categoria.</p>
+    <a href="<%= products_path %>" class="btn btn-primary">Ver Todos</a>
+  </div>
+<% end %>

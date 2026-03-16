@@ -1,0 +1,43 @@
+<div class="auth-form">
+  <h1>Criar Conta</h1>
+
+  <%= form_with(model: @user, url: signup_path, class: "form") do |f| %>
+    <% if @user.errors.any? %>
+      <div class="alert alert-danger">
+        <ul style="list-style: none;">
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :name, "Nome Completo" %>
+      <%= f.text_field :name, class: "form-control", required: true, placeholder: "Seu nome" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :email, "Email" %>
+      <%= f.email_field :email, class: "form-control", required: true, placeholder: "seu@email.com" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password, "Senha" %>
+      <%= f.password_field :password, class: "form-control", required: true, placeholder: "Minimo 6 caracteres" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, "Confirmar Senha" %>
+      <%= f.password_field :password_confirmation, class: "form-control", required: true, placeholder: "Repita a senha" %>
+    </div>
+
+    <div class="form-actions" style="flex-direction: column;">
+      <%= f.submit "Criar Minha Conta", class: "btn btn-primary btn-lg", style: "width: 100%;" %>
+    </div>
+
+    <p style="text-align: center; margin-top: 20px; color: var(--gray-500);">
+      Ja tem conta? <a href="<%= login_path %>">Entrar</a>
+    </p>
+  <% end %>
+</div>

@@ -1,0 +1,45 @@
+<h1>Finalizar Compra</h1>
+
+<div class="checkout">
+  <div>
+    <%= form_tag orders_path, method: :post, class: "form" do %>
+      <div class="section-title">
+        <h2>Endereco de Entrega</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Endereco completo</label>
+        <%= text_area_tag :address, nil, class: "form-control", rows: 4, required: true, placeholder: "Rua, numero, complemento, bairro, cidade, estado, CEP..." %>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">Confirmar Pedido</button>
+        <a href="<%= cart_path %>" class="btn">Voltar ao Carrinho</a>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="checkout-summary">
+    <h2>Resumo do Pedido</h2>
+    <div class="table-wrapper">
+      <table class="table">
+        <tbody>
+          <% @cart.cart_items.includes(:product).each do |item| %>
+            <tr>
+              <td>
+                <strong><%= item.product.name %></strong>
+                <br><small style="color: var(--gray-400);">x<%= item.quantity %></small>
+              </td>
+              <td style="text-align: right; font-weight: 600;">R$ <%= number_with_precision(item.subtotal, precision: 2) %></td>
+            </tr>
+          <% end %>
+          <tr class="total-row">
+            <td><strong>Total</strong></td>
+            <td style="text-align: right; font-size: 1.25rem; color: var(--primary-dark);"><strong>R$ <%= number_with_precision(@cart.total, precision: 2) %></strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

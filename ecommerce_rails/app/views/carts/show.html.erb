@@ -1,0 +1,50 @@
+<div class="cart-page">
+  <h1>Meu Carrinho</h1>
+
+  <% if @cart_items.any? %>
+    <% @cart_items.each do |item| %>
+      <div class="cart-item-row">
+        <% if item.product.image_url.present? %>
+          <img src="<%= item.product.image_url %>" alt="<%= item.product.name %>" class="cart-item-image">
+        <% else %>
+          <div class="cart-item-image" style="display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--gray-400);">Sem img</div>
+        <% end %>
+
+        <div>
+          <div class="cart-item-name"><%= link_to item.product.name, product_path(item.product) %></div>
+          <div class="cart-item-price">R$ <%= number_with_precision(item.product.price, precision: 2) %> / un.</div>
+        </div>
+
+        <div>
+          <%= form_tag update_cart_item_path(item), method: :patch, class: "inline-form" do %>
+            <%= number_field_tag :quantity, item.quantity, min: 1, max: item.product.stock, class: "quantity-input" %>
+            <button type="submit" class="btn btn-sm">Atualizar</button>
+          <% end %>
+        </div>
+
+        <div class="cart-item-subtotal">R$ <%= number_with_precision(item.subtotal, precision: 2) %></div>
+
+        <div>
+          <%= button_to "Remover", remove_cart_item_path(item), method: :delete, class: "btn btn-sm btn-danger" %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="cart-summary">
+      <div class="cart-summary-total">
+        <span>Total do Carrinho</span>
+        R$ <%= number_with_precision(@cart.total, precision: 2) %>
+      </div>
+      <div class="cart-summary-actions">
+        <a href="<%= products_path %>" class="btn">Continuar Comprando</a>
+        <a href="<%= new_order_path %>" class="btn btn-primary btn-lg">Finalizar Compra</a>
+      </div>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <span class="empty-state-icon">&#128722;</span>
+      <p>Seu carrinho esta vazio.</p>
+      <a href="<%= products_path %>" class="btn btn-primary">Explorar Produtos</a>
+    </div>
+  <% end %>
+</div>

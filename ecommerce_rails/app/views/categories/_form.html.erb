@@ -1,0 +1,26 @@
+<%= form_with(model: category, class: "form") do |f| %>
+  <% if category.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% category.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :name, "Nome" %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description, "Descricao" %>
+    <%= f.text_area :description, class: "form-control", rows: 4 %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <a href="<%= categories_path %>" class="btn">Cancelar</a>
+  </div>
+<% end %>

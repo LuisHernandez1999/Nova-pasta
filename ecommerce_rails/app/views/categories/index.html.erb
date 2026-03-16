@@ -1,0 +1,23 @@
+<div class="page-header">
+  <h1>Categorias</h1>
+  <% if current_user&.admin? %>
+    <a href="<%= new_category_path %>" class="btn btn-primary">+ Nova Categoria</a>
+  <% end %>
+</div>
+
+<div class="categories-grid">
+  <% @categories.each do |category| %>
+    <a href="<%= category_path(category) %>" class="category-card">
+      <h3><%= category.name %></h3>
+      <p><%= truncate(category.description, length: 80) %></p>
+      <span class="category-count"><%= category.products.count %> produtos</span>
+    </a>
+  <% end %>
+</div>
+
+<% if @categories.empty? %>
+  <div class="empty-state">
+    <span class="empty-state-icon">&#128193;</span>
+    <p>Nenhuma categoria cadastrada.</p>
+  </div>
+<% end %>

@@ -1,0 +1,28 @@
+<div class="page-header">
+  <h1><%= @category.name %></h1>
+  <% if current_user&.admin? %>
+    <div style="display: flex; gap: 8px;">
+      <a href="<%= edit_category_path(@category) %>" class="btn btn-sm">Editar</a>
+      <%= button_to "Excluir", category_path(@category), method: :delete,
+          data: { turbo_confirm: "Tem certeza?" }, class: "btn btn-sm btn-danger" %>
+    </div>
+  <% end %>
+</div>
+
+<% if @category.description.present? %>
+  <p style="color: var(--gray-500); margin-bottom: 24px;"><%= @category.description %></p>
+<% end %>
+
+<div class="products-grid">
+  <% @products.each do |product| %>
+    <%= render "products/card", product: product %>
+  <% end %>
+</div>
+
+<% if @products.empty? %>
+  <div class="empty-state">
+    <span class="empty-state-icon">&#128722;</span>
+    <p>Nenhum produto nesta categoria.</p>
+    <a href="<%= products_path %>" class="btn btn-primary">Ver Todos os Produtos</a>
+  </div>
+<% end %>
